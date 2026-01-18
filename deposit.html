@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wallet - Depositar</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+        integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N"
+        crossorigin="anonymous">
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Contenedor principal -->
+  <main class="container my-5 container_alke">
+    <!-- logo -->
+    <img src="img/logo_alke_wallet.svg" alt="Logo de Alke Wallet" class="img-fluid d-block mx-auto w-50 mb-5">
+    <!-- Formulario de depósito -->
+    <section class="card p-4 shadow-sm mx-auto">
+      <!-- Header -->
+      <header class="mb-4 text-center">
+        <h1 class="h3">Depositar</h1>
+      </header>
+      <form id="depositForm" novalidate>
+        <!-- Saldo actual -->
+        <div class="form-group border p-3 rounded mb-4" aria-labelledby="balanceLabel">
+          <h2 id="balanceLabel" class="h6">Saldo actual de la cuenta:</h2>
+          <p id="balanceDisplay" class="h3">$0</p>
+        </div>
+        <!-- Monto a depositar -->
+        <div class="form-group">
+          <label for="depositAmount">Monto a depositar:</label>
+          <input type="number" class="form-control" id="depositAmount" placeholder="$0" min="1" step="any" required aria-required="true">
+        </div>
+        <!-- Alertas -->
+        <div id="depositAlert" role="alert" aria-live="polite"></div>
+        <!-- Botones -->
+        <div>
+          <button type="submit" class="btn btn-primary btn-block mb-3 mt-4">Realizar depósito</button>
+          <a href="menu.html" class="btn btn-secondary btn-block ">Volver al Menú Principal</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <!-- jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" 
+          integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" 
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" 
+          integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" 
+          crossorigin="anonymous"></script>
+  
+  <!-- deposit JS -->          
+  <script src="js/deposit.js"></script>
+
+</body>
+</html>

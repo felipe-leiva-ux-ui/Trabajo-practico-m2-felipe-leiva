@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Wallet - Enviar Dinero</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+  <main class="container my-5 container_alke">
+    <!-- logo -->
+    <img src="img/logo_alke_wallet.svg" alt="Logo de Alke Wallet" class="img-fluid d-block mx-auto w-50 mb-5">
+    <section class="card p-4 shadow-sm mx-auto">
+      <header class="mb-4">
+        <h1 class="h2">Enviar Dinero</h1>
+      </header>
+      <!-- Saldo actual -->
+      <section class="form-group border p-3 rounded">
+        <label for="currentBalance">Saldo actual de la cuenta:</label>
+        <h2 id="currentBalance" class="mt-2">$0</h2>
+      </section>
+      <!-- Formulario de búsqueda y envío -->
+      <form id="sendMoneyForm">
+        <!-- Búsqueda de contacto -->
+        <fieldset class="form-group d-grid gap-3 mt-4">
+          <label>Buscar en la agenda de transferencias:</label>
+          <div class="d-flex" role="search">
+            <input type="text" class="form-control mr-2" id="searchContact" placeholder="Buscar en contactos" aria-label="Buscar contacto"/>
+            <button class="btn btn-outline-primary" type="submit">Buscar</button>
+          </div>
+        </fieldset>
+
+        <!-- Agregar contacto -->
+        <div class="d-grid gap-3 mt-4">
+          <button type="button" class="btn btn-primary btn-block" data-toggle="modal" data-target="#newContactModal">
+            <i class="fa-solid fa-plus"></i> Agregar nuevo contacto
+          </button>
+        </div>
+
+        <!-- Lista de contactos -->
+        <section class="list-group mt-3" aria-label="Lista de contactos">
+          <h3 class="mb-2">Contactos</h3>
+
+          <a href="#" class="list-group-item list-group-item-action" aria-current="true">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="mb-1">Felipe Leiva Neira</h5>
+            </div>
+            <p class="mb-1">17.734.073-k - Alias: felipeleiva</p>
+            <small>Banco Estado</small>
+          </a>
+
+          <a href="#" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="mb-1">Javiera Baeza Campos</h5>
+            </div>
+            <p class="mb-1">16.889.503-8 - Alias: jbaeza</p>
+            <small class="text-muted">Banco Santander</small>
+          </a>
+
+          <a href="#" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="mb-1">Maximiliano Naveilla N.</h5>
+            </div>
+            <p class="mb-1">16.875.256-4 - Alias: maxnav</p>
+            <small class="text-muted">Banco de Chile</small>
+          </a>
+        </section>
+
+        <!-- Monto a enviar -->
+        <fieldset id="amountContainer" class="form-group mt-3" style="display: none;">
+          <label for="sendAmount">Monto a enviar:</label>
+          <input type="text" class="form-control" id="sendAmount" placeholder="$0" aria-label="Monto a enviar"/>
+        </fieldset>
+
+        <!-- Botones de acción -->
+        <div class="mt-4">
+          <button type="button" class="btn btn-primary btn-block mb-3" id="sendMoneyBtn" disabled>
+            Enviar dinero
+          </button>
+          <a href="menu.html" class="btn btn-secondary btn-block mb-3">Volver al Menú Principal</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal para nuevo contacto -->
+  <div class="modal fade" id="newContactModal" tabindex="-1" aria-labelledby="newContactModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title" id="newContactModalLabel">Agregar nuevo contacto</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <form id="newContactForm">
+            <div class="form-group">
+              <label for="contactName">Nombre y Apellido</label>
+              <input type="text" class="form-control" id="contactName" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contactRUT">RUT</label>
+              <input type="text" class="form-control" id="contactRUT" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contactAlias">Alias</label>
+              <input type="text" class="form-control" id="contactAlias" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contactBank">Banco</label>
+              <input type="text" class="form-control" id="contactBank" required>
+            </div>
+
+            <div id="modalAlertContainer"></div>
+
+            <button type="submit" class="btn btn-primary btn-block">Guardar contacto</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de confirmación -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="confirmModalLabel">Confirmar transferencia</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body" id="confirmMessage"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="confirmTransferBtn">Enviar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <!-- jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" 
+          integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" 
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" 
+          integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" 
+          crossorigin="anonymous"></script>
+  <!-- sedmoney JS -->
+  <script src="js/sendmoney.js"></script>
+</body>
+</html>

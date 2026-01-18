@@ -1,0 +1,29 @@
+body {
+  padding: 1.5rem;
+}
+
+.container_alke {
+  max-width: 400px !important;
+}
+
+.list-group-item {
+  position: relative;
+}
+
+.selected-contact {
+  background-color: #cde1ff !important;
+}
+
+.selected-contact::after {
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 1.2rem;
+  color: var(--bs-primary);
+  background: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border: none !important;
+}
